@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Surpresa para Você</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-primaria: #ff4d6d;
+            --cor-secundaria: #ffb3c1;
+            --cor-fundo: #fff0f3;
+            --texto: #590d22;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--texto);
+            overflow-x: hidden;
+        }
+
+        /* --- TELA DE SURPRESA (INICIAL) --- */
+        #landing-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--cor-fundo);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: opacity 1s ease, visibility 1s;
+            text-align: center;
+        }
+
+        #landing-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .btn-surpresa {
+            background-color: var(--cor-primaria);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-surpresa:hover {
+            transform: scale(1.1);
+        }
+
+        .heart-icon {
+            font-size: 4rem;
+            color: var(--cor-primaria);
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- CONTEÚDO PRINCIPAL (ESCONDIDO NO INÍCIO) --- */
+        #main-content {
+            display: none; /* Só aparece após o clique */
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255, 240, 243, 0.8), rgba(255, 240, 243, 0.8));
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--cor-primaria);
+            margin-bottom: 10px;
+        }
+
+        .timeline { padding: 50px 20px; max-width: 900px; margin: 0 auto; }
+
+        .moment {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .moment.visible { opacity: 1; transform: translateY(0); }
+
+        .moment img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .moment-text { text-align: center; max-width: 600px; }
+        .moment-text h3 { color: var(--cor-primaria); }
+
+        footer {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: var(--cor-secundaria);
+        }
+
+        /* Ajuste de tamanho e estilo para a última imagem (flores.png) */
+        footer img {
+            max-width: 300px; /* Define um tamanho máximo harmonioso */
+            height: auto;
+            display: block; /* Garante que margens automáticas funcionem */
+            margin: 30px auto 0 auto; /* Centraliza horizontalmente e adiciona espaço no topo */
+            border-radius: 15px; /* Borda arredondada consistente */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra suave consistente */
+        }
+
+        @media (min-width: 768px) {
+            .moment { flex-direction: row; justify-content: space-between; }
+            .moment:nth-child(even) { flex-direction: row-reverse; }
+            .moment img { width: 45%; }
+            .moment-text { width: 50%; text-align: left; }
+            .moment:nth-child(even) .moment-text { text-align: right; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="landing-page">
+        <div class="heart-icon">❤</div>
+        <h2 style="margin-bottom: 30px;">Preparei algo especial para você...</h2>
+        <button class="btn-surpresa" onclick="revelarSurpresa()">Clique aqui para receber</button>
+    </div>
+
+    <div id="main-content">
+        <header>
+        
+            <p style="max-width: 600px; padding: 0 20px;">Hoje o dia é seu, mas o presente de ter você na minha vida é todo meu. Essa é uma pequena homenagem à mulher da minha vida:</p>
+            <div style="margin-top: 30px; font-size: 2rem;">👇</div>
+        </header>
+
+        <section class="timeline">
+            <div class="moment">
+                <img src="servindo.jpg" alt="Foto 1">
+                <div class="moment-text">
+                    <h3>Onde tudo começou</h3>
+                    <p>Mesmo longe, pude acompanhar seu coração de serva, e foi o que me chamou mais atenção.</p>
+                </div>
+            </div>
+
+            <div class="moment">
+                <img src="adorando.jpg" alt="Foto 2">
+                <div class="moment-text">
+                    <h3>Mulher de Deus</h3>
+                    <p>A sua entrega nas coisas do alto continua me fascinando sempre, sua adoração a Deus vem sempre em primeiro lugar</p>
+                </div>
+            </div>
+
+            <div class="moment">
+                <img src="ultima.jpg" alt="Foto 3">
+                <div class="moment-text">
+                    <h3>A mulher que eu admiro</h3>
+                    <p>Sua dedicação em tudo o que faz, é sua marca registrada. Seja com as crianças, ou na igreja, em tudo você reflete a imagem de Deus, inclusive na beleza, que Ele caprichou!!</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <h1>Feliz Dia das Mulheres!</h1>
+            <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem;">Você não merece apenas flores, se eu pudesse, daria jardins botânicos inteiros, mas não seriam páreos para a sua beleza.</h2>
+            <h3>Que nosso amor continue florescendo todos os dias.</h3>
+            <h3>Com amor, Eli</h3>
+            <img src="flores.png" alt="Flores Finais">
+            
+        </footer>
+    </div>
+
+    <script>
+        function revelarSurpresa() {
+            // Esconde a tela de pouso
+            const landing = document.getElementById('landing-page');
+            landing.classList.add('hidden');
+            
+            // Mostra o conteúdo principal
+            const main = document.getElementById('main-content');
+            main.style.display = 'block';
+
+            // Pequeno delay para a animação de scroll funcionar
+            setTimeout(() => {
+                iniciarObserver();
+            }, 100);
+        }
+
+        // Script para animar os itens conforme o scroll
+        function iniciarObserver() {
+            const observerOptions = { threshold: 0.2 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.moment').forEach(moment => {
+                observer.observe(moment);
+            });
+        }
+    </script>
+</body>
+</html>
